@@ -1,12 +1,16 @@
 <script>
   import NumpadButton from "@/components/clickiebois/NumpadButton.vue";
 
+  const KEYLAG = 1000; // Time in ms before the stack is processed
+
   export default {
     components: {
       NumpadButton,
     },
     data() {
       return {
+        buttonStack: [], // Store the pressed buttons
+        timeout: null, // Timeout
         buttons: [
           {primary: 1, secondary: "_,@"},
           {primary: 2, secondary: "abc"},
@@ -31,7 +35,17 @@
       getButtonY(index) {
         // get the row of for the button
         return Math.floor(index/3);
-      }, 
+      },
+      emitSelection(selection) {
+        console.log(selection);
+      },
+      handleButtonPress(primary) {
+        if (this.timeout) {
+        } else {
+          clearTimeout(this.timeout);
+        }
+        console.log("caught pressed with num ", primary);
+      }
     }
   }
 </script>
@@ -39,6 +53,7 @@
   <svg width="300" height="300">
     <template v-for="(button, index) in buttons">
       <NumpadButton
+        @pressed="handleButtonPress"
         :num="button.primary"
         :alpha="button.secondary"
         :x="getButtonX(index)"

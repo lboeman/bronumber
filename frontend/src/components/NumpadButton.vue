@@ -12,9 +12,11 @@
     },
     methods: {
       clicked() {
+        this.$emit("pressed", this.num);
         console.log(this.num);
       },
-    }
+    },
+    emits: ["clicked"]
   }
 </script>
 <template>
