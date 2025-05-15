@@ -130,6 +130,7 @@
          */
         clearTimeout(this.timeout);
         if (primary in this.controlCommands) {
+            // If a control command was entered, immediately process the stack
             this.processStack();
             this.emitControlCommand(primary);
         } else { 
