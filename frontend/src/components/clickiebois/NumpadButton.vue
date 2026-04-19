@@ -1,7 +1,7 @@
 <script>
   export default {
     props: [
-      'num',
+      'primary',
       'alpha',
       'x',
       'y'
@@ -14,8 +14,8 @@
     },
     methods: {
       clicked() {
-        this.$emit("pressed", this.num);
-        console.log(this.num);
+        this.$emit("pressed", this.primary);
+        console.log(this.primary);
       },
     },
     computed: {
@@ -34,7 +34,7 @@
         stroke="#666"
         stroke-width="3"
       />
-      <text class="button-digit" x="20" y="25">{{num}}</text>
+      <text class="button-digit" x="20" y="25">{{primary}}</text>
       <text class="button-alpha" x="15" y="40">{{alpha}}</text>
     </g>
 </template>

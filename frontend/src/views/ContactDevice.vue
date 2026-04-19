@@ -150,11 +150,11 @@
   }
 </script>
 <template>
-  <svg width="300" height="300">
+  <svg width="400" height="300">
     <template v-for="(button, index) in buttons">
       <NumpadButton
         @pressed="handleButtonPress"
-        :num="button.primary"
+        :primary="button.primary"
         :alpha="button.secondary"
         :x="getButtonX(index)"
         :y="getButtonY(index)"
