@@ -9,7 +9,7 @@ const router = createRouter({
       // route level code-splitting
       // this generates a separate chunk (About.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
-      component: () => import('../views/ContactDevice.vue')
+      component: () => import('../views/DeviceController.vue')
     },
     {
       path: '/grid',
@@ -17,7 +17,7 @@ const router = createRouter({
       // route level code-splitting
       // this generates a separate chunk (About.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
-      component: () => import('../views/GridDevice.vue')
+      component: () => import('../views/Keyboard.vue')
     }
   ]
 })

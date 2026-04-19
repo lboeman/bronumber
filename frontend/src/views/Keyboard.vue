@@ -156,8 +156,6 @@
         @pressed="handleButtonPress"
         :primary="button.primary"
         :alpha="button.secondary"
-        :x="getButtonX(index)"
-        :y="getButtonY(index)"
       />
     </template>
   </div>
@@ -173,11 +171,6 @@
 }
 div.grid-keyboard {
   display: grid;
-}
-.button-digit {
-  fill: #fff;
-}
-.button-alpha {
-  fill: #fff;
+  grid-template-columns: repeat(3, 1fr);
 }
 </style>
